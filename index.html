@@ -5,58 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>rinaldi.visuals</title>
 
-  <!-- Open Graph -->
   <meta property="og:title" content="rinaldi.visuals" />
   <meta property="og:description" content="Foggia, Italy — Graphic design & photography" />
   <meta property="og:image" content="https://ugc.production.linktr.ee/c177c842-ce51-4c22-a3f2-e857f031412b_Tavola-disegno-1-100.jpeg?io=true&size=avatar-v3_0" />
   <meta property="og:type" content="website" />
   <meta name="description" content="Foggia, Italy — Graphic design & photography" />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◼</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E8000E'/></svg>" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    [data-theme="light"] {
-      --bg: #ffffff;
-      --text-primary: #0a0a0a;
-      --text-secondary: #6b6b6b;
-      --border: #e8e8e8;
-      --hover-bg: #f7f7f7;
-      --shadow-hover: 0 4px 16px rgba(0,0,0,0.07);
-      --toggle-bg: #f0f0f0;
-      --toggle-hover: #e4e4e4;
+    :root {
+      --bg:      #F5F2ED;
+      --card:    #ECE7DF;
+      --fg:      #1A1A1A;
+      --soft:    #77716B;
+      --line:    rgba(26,26,26,.14);
+      --red:     #E8000E;
+      --r-sm:    14px;
+      --r-pill:  99px;
+      --shadow:  0 12px 50px -8px rgba(232,0,14,.18);
     }
 
     [data-theme="dark"] {
-      --bg: #0e0e0e;
-      --text-primary: #f0f0f0;
-      --text-secondary: #888888;
-      --border: #2a2a2a;
-      --hover-bg: #1a1a1a;
-      --shadow-hover: 0 4px 16px rgba(0,0,0,0.4);
-      --toggle-bg: #1e1e1e;
-      --toggle-hover: #2a2a2a;
+      --bg:   #1A1A1A;
+      --card: #222020;
+      --fg:   #F5F2ED;
+      --soft: #9A948D;
+      --line: rgba(245,242,237,.12);
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', system-ui, sans-serif;
       background: var(--bg);
-      color: var(--text-primary);
+      color: var(--fg);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 56px 24px;
-      transition: background 0.25s ease, color 0.25s ease;
+      padding: 64px 24px;
+      transition: background .3s ease, color .3s ease;
     }
 
     /* ── Toggle ── */
@@ -64,42 +58,33 @@
       position: fixed;
       top: 20px;
       right: 20px;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1.5px solid var(--border);
-      background: var(--toggle-bg);
-      color: var(--text-primary);
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--fg);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background .2s, border-color .2s, transform .2s;
     }
-
-    .theme-toggle:hover {
-      background: var(--toggle-hover);
-    }
-
-    .theme-toggle svg {
-      width: 16px;
-      height: 16px;
-    }
-
+    .theme-toggle:hover { transform: scale(1.08); }
+    .theme-toggle svg { width: 16px; height: 16px; }
     .icon-sun  { display: none; }
     .icon-moon { display: block; }
-
     [data-theme="dark"] .icon-sun  { display: block; }
     [data-theme="dark"] .icon-moon { display: none; }
 
     /* ── Card ── */
     .card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 36px;
+      gap: 40px;
     }
 
     /* ── Profile ── */
@@ -107,42 +92,33 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       text-align: center;
-      animation: fadeUp 0.5s ease both;
-    }
-
-    .avatar-wrap {
-      width: 96px;
-      height: 96px;
+      animation: fadeUp .5s ease both;
     }
 
     .avatar {
-      width: 96px;
-      height: 96px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--border);
-      display: block;
-      transition: transform 0.3s ease;
+      border: 1.5px solid var(--line);
+      transition: transform .35s ease;
     }
-
-    .avatar-wrap:hover .avatar {
-      transform: scale(1.04);
-    }
+    .avatar:hover { transform: scale(1.05); }
 
     .profile-name {
-      font-size: 1.15rem;
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-size: 1.25rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -.03em;
     }
 
     .profile-bio {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
+      font-size: .82rem;
+      color: var(--soft);
       font-weight: 300;
       line-height: 1.6;
-      max-width: 260px;
     }
 
     /* ── Links ── */
@@ -158,63 +134,79 @@
       align-items: center;
       gap: 14px;
       padding: 15px 20px;
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--card);
       text-decoration: none;
-      color: var(--text-primary);
-      font-size: 0.84rem;
+      color: var(--fg);
+      font-size: .84rem;
       font-weight: 500;
-      letter-spacing: 0.01em;
-      transition: background 0.18s ease, border-color 0.18s ease,
-                  transform 0.18s ease, box-shadow 0.18s ease;
+      letter-spacing: .005em;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
       opacity: 0;
-      animation: fadeUp 0.4s ease both;
+      animation: fadeUp .4s ease both;
     }
 
     .link-btn:hover {
-      background: var(--hover-bg);
-      border-color: #c8c8c8;
       transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
+      box-shadow: var(--shadow);
+      border-color: rgba(232,0,14,.25);
     }
 
     .link-btn svg {
       flex-shrink: 0;
       width: 17px;
       height: 17px;
-      opacity: 0.6;
+      opacity: .55;
     }
 
     .link-btn .label-wrap {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .link-btn .sub {
-      font-size: 0.72rem;
+      font-size: .71rem;
       font-weight: 300;
-      color: var(--text-secondary);
-      letter-spacing: 0;
+      color: var(--soft);
     }
 
-    .link-btn:nth-child(1) { animation-delay: 0.15s; }
-    .link-btn:nth-child(2) { animation-delay: 0.22s; }
-    .link-btn:nth-child(3) { animation-delay: 0.29s; }
-    .link-btn:nth-child(4) { animation-delay: 0.36s; }
-    .link-btn:nth-child(5) { animation-delay: 0.43s; }
-    .link-btn:nth-child(6) { animation-delay: 0.50s; }
-    .link-btn:nth-child(7) { animation-delay: 0.57s; }
+    /* stagger */
+    .link-btn:nth-child(1)  { animation-delay: .10s; }
+    .link-btn:nth-child(2)  { animation-delay: .16s; }
+    .link-btn:nth-child(3)  { animation-delay: .22s; }
+    .link-btn:nth-child(4)  { animation-delay: .28s; }
+    .link-btn:nth-child(5)  { animation-delay: .34s; }
+    .link-btn:nth-child(6)  { animation-delay: .40s; }
+    .link-btn:nth-child(7)  { animation-delay: .46s; }
+    .link-btn:nth-child(8)  { animation-delay: .52s; }
+
+    /* ── Divider label ── */
+    .section-label {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--soft);
+      align-self: flex-start;
+      padding-left: 2px;
+      margin-bottom: -4px;
+    }
 
     /* ── Footer ── */
     .footer {
-      font-size: 0.7rem;
-      color: var(--text-secondary);
+      font-size: .68rem;
+      color: var(--soft);
       font-weight: 300;
-      letter-spacing: 0.06em;
+      letter-spacing: .06em;
       text-transform: uppercase;
-      animation: fadeUp 0.4s 0.55s ease both;
       opacity: 0;
+      animation: fadeUp .4s .6s ease both;
+    }
+
+    .footer span {
+      color: var(--red);
     }
 
     @keyframes fadeUp {
@@ -224,28 +216,21 @@
   </style>
 
   <script>
-    // Applica il tema salvato prima del render per evitare flash
     const saved = localStorage.getItem('theme');
-    const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || preferred);
+    const pref  = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', saved || pref);
   </script>
 </head>
 <body>
 
   <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema">
-    <!-- Sole (visibile in dark mode) -->
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"/>
-      <line x1="12" y1="1" x2="12" y2="3"/>
-      <line x1="12" y1="21" x2="12" y2="23"/>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-      <line x1="1" y1="12" x2="3" y2="12"/>
-      <line x1="21" y1="12" x2="23" y2="12"/>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
     </svg>
-    <!-- Luna (visibile in light mode) -->
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
     </svg>
@@ -254,14 +239,10 @@
   <div class="card">
 
     <div class="profile">
-      <div class="avatar-wrap">
-        <img
-          class="avatar"
-          src="https://ugc.production.linktr.ee/c177c842-ce51-4c22-a3f2-e857f031412b_Tavola-disegno-1-100.jpeg?io=true&size=avatar-v3_0"
-          alt="rinaldi.visuals"
-        />
-      </div>
-      <p class="profile-name">rinaldi.visuals</p>
+      <img class="avatar"
+        src="https://ugc.production.linktr.ee/c177c842-ce51-4c22-a3f2-e857f031412b_Tavola-disegno-1-100.jpeg?io=true&size=avatar-v3_0"
+        alt="rinaldi.visuals" />
+      <p class="profile-name">Cristian Rinaldi</p>
       <p class="profile-bio">Foggia, Italy &mdash; Graphic design &amp; photography</p>
     </div>
 
@@ -272,16 +253,40 @@
           <circle cx="12" cy="12" r="10"/>
           <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
         </svg>
-        Portfolio
+        Sito
       </a>
 
-      <a class="link-btn" href="https://www.instagram.com/rinaldi.visuals" target="_blank" rel="noopener">
+      <a class="link-btn" href="https://www.instagram.com/rinaldi.visuals/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
           <circle cx="12" cy="12" r="4"/>
           <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
         </svg>
-        Instagram
+        <span class="label-wrap">
+          <span>Instagram</span>
+          <span class="sub">rinaldi.visuals &mdash; Grafica</span>
+        </span>
+      </a>
+
+      <a class="link-btn" href="https://www.instagram.com/rinaldi.mono/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="label-wrap">
+          <span>Instagram</span>
+          <span class="sub">rinaldi.mono &mdash; Fotografia</span>
+        </span>
+      </a>
+
+      <a class="link-btn" href="https://www.behance.net/cristianrinaldi" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12V6h5.5a3 3 0 0 1 0 6H1zM1 12v6h6a3 3 0 0 0 0-6H1z"/>
+          <line x1="14" y1="7" x2="22" y2="7"/>
+          <path d="M22 12c0-2.8-1.8-5-4.5-5S13 9.2 13 12s1.8 5 4.5 5c2 0 3.6-1 4.2-2.5"/>
+        </svg>
+        Behance
       </a>
 
       <a class="link-btn" href="http://linkedin.com/in/cristian-rinaldi-514b553a0" target="_blank" rel="noopener">
@@ -293,27 +298,21 @@
         LinkedIn
       </a>
 
+      <a class="link-btn" href="https://profile.indeed.com/?hl=it_IT&co=IT" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2"/>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          <line x1="12" y1="12" x2="12" y2="16"/>
+          <line x1="10" y1="14" x2="14" y2="14"/>
+        </svg>
+        Indeed
+      </a>
+
       <a class="link-btn" href="https://www.facebook.com/Cristian%20Rinaldi" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
         </svg>
         Facebook
-      </a>
-
-      <a class="link-btn" href="https://www.tiktok.com/@rinaldi.visuals" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
-        </svg>
-        TikTok
-      </a>
-
-      <a class="link-btn" href="https://www.behance.net/cristianrinaldi" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 12V6h5.5a3 3 0 0 1 0 6H1zM1 12v6h6a3 3 0 0 0 0-6H1z"/>
-          <line x1="14" y1="7" x2="22" y2="7"/>
-          <path d="M22 12c0-2.8-1.8-5-4.5-5S13 9.2 13 12s1.8 5 4.5 5c2 0 3.6-1 4.2-2.5"/>
-        </svg>
-        Behance
       </a>
 
       <a class="link-btn" href="mailto:rinaldicristian92@gmail.com">
@@ -329,15 +328,13 @@
 
     </div>
 
-    <p class="footer">#madebycristianrinaldi</p>
+    <p class="footer">#madeby<span>cristian</span>rinaldi</p>
 
   </div>
 
   <script>
-    const toggle = document.getElementById('themeToggle');
-    toggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
     });
